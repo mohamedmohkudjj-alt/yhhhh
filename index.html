@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NEXUS ENCYCLOPEDIA - موسوعة الثقافة العامة والمعرفة">
+<title>NEXUS ENCYCLOPEDIA | موسوعة المعرفة</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--text:#172033;--muted:#68738a;--primary:#5b5ce2;--line:#e7eaf2;--soft:#eeeeff;--shadow:0 12px 35px #1d28500d}
+.dark{--bg:#101522;--panel:#192234;--text:#f2f5ff;--muted:#aab4c8;--line:#2b3850;--soft:#282b4c;--shadow:0 12px 35px #0003}
+*{box-sizing:border-box}html{width:100%;max-width:100%;overflow-x:hidden;scroll-behavior:smooth}body{margin:0;width:100%;min-width:0;overflow-x:hidden;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8;transition:.2s}
+button,input{font:inherit}button{cursor:pointer;border:0}
+header{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1180px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-size:21px;font-weight:900;letter-spacing:.3px;color:var(--primary)}.brand span{color:var(--text)}
+.nav-actions{display:flex;gap:8px}.icon-btn{background:var(--bg);color:var(--text);border:1px solid var(--line);padding:9px 12px;border-radius:12px}
+main{width:min(100% - 40px,1180px);min-width:0;margin-inline:auto;padding:clamp(16px,3vw,30px) 0 60px}
+.hero{background:linear-gradient(120deg,#24265f,#5b5ce2 65%,#818cf8);color:white;border-radius:25px;padding:42px 30px;position:relative;overflow:hidden}
+.hero:after{content:"✦";position:absolute;font-size:190px;opacity:.10;left:7%;top:-65px}
+.hero h1{font-size:clamp(27px,5vw,44px);margin:0 0 8px}.hero p{color:#e4e5ff;margin:0 0 22px}
+.search{display:flex;max-width:680px;background:white;border-radius:14px;padding:6px;gap:6px;position:relative;z-index:1}
+.search input{flex:1;width:100%;min-width:0;border:0;outline:0;padding:12px;color:#172033;background:transparent}
+.search button{background:#25275f;color:white;border-radius:10px;padding:10px 19px}
+.stats{display:flex;gap:25px;flex-wrap:wrap;margin-top:20px;color:#e7e8ff;font-size:13px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 15px}.section-head h2{font-size:22px;margin:0}.muted{color:var(--muted);font-size:13px}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:13px;min-width:0}
+.cat{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;text-align:right;color:var(--text);box-shadow:var(--shadow);transition:.2s}
+.cat:hover,.article:hover{transform:translateY(-3px);border-color:var(--primary)}
+.cat .emoji{font-size:27px}.cat strong{display:block;margin-top:5px}.cat small{color:var(--muted)}
+.articles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:15px;min-width:0}
+.article{min-width:0;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow);transition:.2s;display:flex;flex-direction:column}
+.article .tag{color:var(--primary);font-size:12px;font-weight:bold}.article h3{margin:7px 0;font-size:18px}.article p{color:var(--muted);font-size:14px;margin:0 0 15px;flex:1}
+.read{background:var(--soft);color:var(--primary);padding:9px 13px;border-radius:10px;font-weight:bold;align-self:flex-start}
+.feature{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.feature h3{margin:0 0 5px}.feature p{margin:0;color:var(--muted)}
+.primary-btn{background:var(--primary);color:white;padding:11px 16px;border-radius:11px;white-space:nowrap}
+footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--line);font-size:13px}
+.hidden{display:none!important}
+.overlay{position:fixed;inset:0;background:#090d1dcc;z-index:10;display:none;align-items:center;justify-content:center;padding:16px}
+.overlay.show{display:flex}.modal{background:var(--panel);color:var(--text);width:min(760px,100%);max-height:88dvh;overflow:auto;overscroll-behavior:contain;border-radius:20px;padding:25px;position:relative}
+.close{position:absolute;left:17px;top:15px;background:var(--bg);color:var(--text);border-radius:10px;padding:7px 12px}
+.modal h2{padding-left:55px;margin-top:0}.modal .body{white-space:pre-line;color:var(--muted)}
+.empty{grid-column:1/-1;text-align:center;padding:30px;color:var(--muted);background:var(--panel);border-radius:15px}
+/* Responsive layout: phones, tablets, laptops and large desktop screens */
+@media (min-width:1500px){
+  main{width:min(100% - 64px,1320px)}
+  .categories{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .articles{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  main{width:calc(100% - 36px)}
+  .categories{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .articles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .nav{padding:10px 13px;flex-wrap:wrap}
+  .brand{font-size:clamp(14px,4vw,17px)}
+  main{width:calc(100% - 26px);padding:16px 0 38px}
+  .hero{padding:clamp(22px,7vw,30px) 16px;border-radius:19px}
+  .hero h1{line-height:1.45}
+  .search{width:100%;gap:3px}
+  .search input{font-size:14px;padding:10px 8px}
+  .search button{padding:9px 11px;font-size:14px}
+  .categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .cat{padding:12px}
+  .cat strong{font-size:14px}
+  .cat small{font-size:11px}
+  .articles{grid-template-columns:minmax(0,1fr);gap:11px}
+  .article{padding:15px}
+  .feature{align-items:stretch;flex-direction:column}
+  .feature .primary-btn{width:100%}
+  .stats{gap:7px 13px;font-size:11px}
+  .section-head{align-items:flex-start;flex-wrap:wrap;margin-top:24px}
+  .section-head h2{font-size:19px}
+  .overlay{padding:9px}
+  .modal{padding:20px 16px;border-radius:16px}
+}
+@media (max-width:360px){
+  main{width:calc(100% - 20px)}
+  .categories{grid-template-columns:minmax(0,1fr)}
+  .nav-actions{gap:5px}
+  .icon-btn{padding:7px 9px}
+  .search button{padding:8px}
+  .hero p{font-size:13px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .hero{padding:18px 22px}
+  .overlay{align-items:flex-start}
+  .modal{max-height:92dvh}
+}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="brand">NEXUS <span>ENCYCLOPEDIA</span></div>
+  <div class="nav-actions">
+    <button class="icon-btn" id="homeBtn" title="الرئيسية">⌂</button>
+    <button class="icon-btn" id="themeBtn" title="تغيير المظهر">🌙</button>
+  </div>
+</div></header>
+<main>
+<section class="hero">
+  <h1>اكتشف العالم، معلومة بعد معلومة.</h1>
+  <p>بوابتك إلى المعرفة والثقافة العامة والعلوم والتاريخ والتكنولوجيا.</p>
+  <div class="search"><input id="searchInput" type="search" placeholder="ابحث عن معلومة أو موضوع..."><button id="searchBtn">بحث</button></div>
+  <div class="stats"><span>📚 مقالات معرفية</span><span>🌍 مجالات متنوعة</span><span>✨ المعرفة للجميع</span></div>
+</section>
+
+<div class="section-head"><h2>استكشف الأقسام</h2><span class="muted">اختر مجالاً للبدء</span></div>
+<section class="categories" id="categories"></section>
+
+<div class="section-head"><h2 id="articlesTitle">أحدث المقالات المعرفية</h2><span class="muted" id="resultCount"></span></div>
+<section class="articles" id="articles"></section>
+
+<div class="section-head"><h2>معلومة عشوائية</h2></div>
+<section class="feature">
+ <div><h3 id="factTitle">هل أنت مستعد لاكتشاف معلومة جديدة؟</h3><p id="factText">اضغط على الزر لتتعرف على حقيقة ممتعة.</p></div>
+ <button class="primary-btn" id="randomBtn">🎲 معلومة أخرى</button>
+</section>
+</main>
+<footer>© 2026 NEXUS ENCYCLOPEDIA — المعرفة تبدأ بسؤال.</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+ <article class="modal"><button class="close" id="closeBtn">✕</button><div id="modalContent"></div></article>
+</div>
+
+<script>
+const categories=[
+ {name:"العلوم",icon:"🔬",desc:"اكتشف أسرار الطبيعة والكون"},
+ {name:"التاريخ",icon:"🏛️",desc:"رحلة عبر الحضارات والأزمنة"},
+ {name:"الجغرافيا",icon:"🌍",desc:"الدول والقارات والمعالم"},
+ {name:"التكنولوجيا",icon:"💻",desc:"الابتكار والعالم الرقمي"},
+ {name:"الفضاء",icon:"🚀",desc:"الكواكب والنجوم والمجرات"},
+ {name:"الحيوانات",icon:"🐾",desc:"عالم الكائنات الحية"},
+ {name:"الرياضة",icon:"⚽",desc:"الألعاب والبطولات"},
+ {name:"الثقافة العامة",icon:"📚",desc:"معلومات متنوعة ومفيدة"}
+];
+const data=[
+["ما هي الخلية؟","العلوم","الخلية هي الوحدة الأساسية في بناء الكائنات الحية. توجد كائنات تتكون من خلية واحدة، وأخرى تتكون من عدد هائل من الخلايا المتخصصة."],
+["كيف يحدث البرق؟","العلوم","البرق تفريغ كهربائي طبيعي يحدث بسبب تراكم الشحنات الكهربائية في السحب أو بينها وبين سطح الأرض. ويصاحبه ضوء ساطع."],
+["ما هو الحمض النووي؟","العلوم","الحمض النووي DNA جزيء يحمل التعليمات الوراثية التي تساعد على بناء الكائن الحي وتنظيم وظائف خلاياه."],
+["الحضارة المصرية القديمة","التاريخ","نشأت الحضارة المصرية القديمة على ضفاف نهر النيل، واشتهرت بالعمارة والكتابة الهيروغليفية والعلوم والفنون."],
+["ما هي الحضارة الرومانية؟","التاريخ","كانت الحضارة الرومانية من أبرز حضارات العالم القديم، وتركت آثاراً في القانون والهندسة والعمارة واللغات."],
+["اختراع الطباعة","التاريخ","ساهمت الطباعة بالحروف المتحركة التي طورها يوهانس غوتنبرغ في أوروبا خلال القرن الخامس عشر في انتشار الكتب والمعرفة."],
+["أكبر قارات العالم","الجغرافيا","آسيا هي أكبر قارات العالم من حيث المساحة وعدد السكان، وتضم تنوعاً كبيراً في البيئات والثقافات."],
+["ما هو خط الاستواء؟","الجغرافيا","خط الاستواء خط وهمي يحيط بالأرض في منتصف المسافة تقريباً بين القطبين، ويقسمها إلى نصفين شمالي وجنوبي."],
+["ما عاصمة اليابان؟","الجغرافيا","طوكيو هي عاصمة اليابان وأكبر مراكزها الحضرية، وتشتهر بالتكنولوجيا والنقل والثقافة الحديثة."],
+["ما هو الذكاء الاصطناعي؟","التكنولوجيا","الذكاء الاصطناعي مجال في علوم الحاسوب يهدف إلى تطوير أنظمة تنفذ مهاماً تتطلب عادةً قدرات بشرية مثل فهم اللغة والتعرف على الأنماط."],
+["كيف يعمل الإنترنت؟","التكنولوجيا","الإنترنت شبكة عالمية من الشبكات والأجهزة تتبادل البيانات باستخدام بروتوكولات اتصال، ومن أشهرها بروتوكول الإنترنت."],
+["ما هي البرمجة؟","التكنولوجيا","البرمجة هي كتابة تعليمات منظمة باستخدام لغة برمجة كي ينفذ الحاسوب مهمة أو يحل مشكلة."],
+["ما هو النظام الشمسي؟","الفضاء","النظام الشمسي يتكون من الشمس والأجرام التي تدور حولها، ومنها ثمانية كواكب وأقمار وكويكبات ومذنبات."],
+["لماذا يبدو القمر مضيئاً؟","الفضاء","القمر لا يصدر ضوءاً مرئياً من ذاته مثل النجوم، بل نراه مضيئاً لأنه يعكس ضوء الشمس."],
+["ما هي المجرة؟","الفضاء","المجرة تجمع هائل من النجوم والغاز والغبار والمادة المظلمة، وترتبط مكوناتها بفعل الجاذبية. تنتمي مجموعتنا الشمسية إلى مجرة درب التبانة."],
+["كيف تتنفس الأسماك؟","الحيوانات","تستخلص معظم الأسماك الأكسجين المذاب في الماء بواسطة الخياشيم، حيث يمر الماء عليها فتنتقل الغازات عبر أسطحها."],
+["ما هو أسرع حيوان بري؟","الحيوانات","الفهد الصياد هو أسرع حيوان بري، ويمكنه بلوغ سرعات عالية جداً لمسافات قصيرة."],
+["كيف تتواصل النحل؟","الحيوانات","تستخدم بعض أنواع النحل حركات تشبه الرقص لنقل معلومات عن اتجاه مصادر الغذاء وبعدها."],
+["ما هي الألعاب الأولمبية؟","الرياضة","الألعاب الأولمبية حدث رياضي دولي يجمع رياضيين من دول كثيرة، وتقام الألعاب الصيفية والشتوية في دورات منتظمة."],
+["ما مدة مباراة كرة القدم؟","الرياضة","تتكون مباراة كرة القدم عادةً من شوطين، مدة كل شوط 45 دقيقة، إضافة إلى الوقت بدل الضائع وقد تمتد إلى وقت إضافي في بعض المسابقات."],
+["ما معنى الثقافة العامة؟","الثقافة العامة","الثقافة العامة هي حصيلة متنوعة من المعارف والمعلومات حول مجالات مثل العلوم والتاريخ والفنون والجغرافيا والمجتمع."],
+["لماذا نرى السماء زرقاء؟","الثقافة العامة","تبعثر جزيئات الهواء الأطوال الموجية القصيرة من ضوء الشمس، مثل الأزرق، بدرجة أكبر من الأطوال الموجية الطويلة."],
+["كم عدد المحيطات؟","الجغرافيا","يُعترف عادةً بخمسة محيطات: الهادئ والأطلسي والهندي والجنوبي والمتجمد الشمالي."],
+["ما أهمية القراءة؟","الثقافة العامة","تساعد القراءة على توسيع المعرفة وتنمية المفردات وتحسين الفهم والتفكير، كما تتيح التعرف على تجارب وأفكار مختلفة."]
+,["ما وظيفة القلب؟","العلوم","القلب عضلة تعمل كمضخة تدفع الدم عبر الأوعية الدموية إلى أنحاء الجسم، فيوصل الأكسجين والمواد الغذائية إلى الخلايا."],
+["كيف تتكون الأمطار؟","العلوم","تسخّن الشمس الماء فيتبخر، ثم يبرد بخار الماء في الجو ويتكاثف إلى قطرات صغيرة تكوّن السحب. وعندما تكبر القطرات و تثقل تسقط على شكل هطول."],
+["ما هي الجاذبية؟","العلوم","الجاذبية تفاعل طبيعي يجذب الأجسام التي لها كتلة بعضها نحو بعض. وهي التي تساعد على بقاء الكواكب في مداراتها حول الشمس."],
+["ما الفرق بين الكتلة والوزن؟","العلوم","الكتلة مقياس لكمية المادة في الجسم، أما الوزن فهو قوة الجاذبية المؤثرة فيه؛ لذلك قد يتغير الوزن من كوكب إلى آخر بينما تبقى الكتلة نفسها."],
+["ما هو الضوء؟","العلوم","الضوء إشعاع كهرومغناطيسي تستطيع العين البشرية رؤية جزء منه، وينتقل في الفراغ بسرعة تقارب 300 ألف كيلومتر في الثانية."],
+["لماذا يطفو الجليد؟","العلوم","الجليد أقل كثافة من الماء السائل، لذلك يطفو على سطحه. وهذه خاصية مهمة للحياة في البحيرات الباردة."],
+["ما هي البكتيريا؟","العلوم","البكتيريا كائنات دقيقة وحيدة الخلية، يعيش كثير منها في البيئات المختلفة. بعضها نافع للإنسان والبيئة، وبعضها قد يسبب الأمراض."],
+["ما وظيفة الرئتين؟","العلوم","الرئتان عضوان أساسيان في الجهاز التنفسي؛ يدخل إليهما الهواء ويحدث تبادل الغازات، فينتقل الأكسجين إلى الدم ويخرج ثاني أكسيد الكربون."],
+["ما هو التمثيل الضوئي؟","العلوم","عملية تستخدم فيها النباتات الخضراء ضوء الشمس لتحويل الماء وثاني أكسيد الكربون إلى مواد غذائية، وينطلق الأكسجين خلال العملية."],
+["ما هي الطاقة المتجددة؟","العلوم","الطاقة المتجددة تأتي من مصادر تتجدد طبيعياً، مثل ضوء الشمس والرياح والمياه والحرارة الجوفية."],
+["الأهرامات المصرية","التاريخ","الأهرامات آثار جنائزية شُيدت في مصر القديمة، وأشهرها أهرامات الجيزة التي تعد من أبرز المعالم الأثرية في العالم."],
+["من هم الفينيقيون؟","التاريخ","الفينيقيون شعوب قديمة عاشت على الساحل الشرقي للبحر المتوسط، واشتهروا بالتجارة والملاحة ونشر الأبجدية."],
+["ما هي قرطاج؟","التاريخ","قرطاج مدينة قديمة أسسها الفينيقيون قرب مدينة تونس الحالية، وأصبحت قوة تجارية وبحرية مهمة في غرب البحر المتوسط."],
+["طريق الحرير","التاريخ","طريق الحرير اسم لشبكة من الطرق التجارية القديمة ربطت شرق آسيا بمناطق في آسيا الوسطى والشرق الأوسط وأوروبا، وساعدت على تبادل السلع والأفكار."],
+["ما هي الثورة الصناعية؟","التاريخ","الثورة الصناعية تحول اقتصادي وتقني بدأ في بريطانيا خلال القرن الثامن عشر، وانتشر لاحقاً، معتمداً على الآلات والمصانع ومصادر الطاقة الجديدة."],
+["مكتبة الإسكندرية القديمة","التاريخ","كانت مكتبة الإسكندرية القديمة من أشهر مراكز العلم والمعرفة في العالم القديم، وارتبطت بمدينة الإسكندرية في مصر."],
+["من هم المايا؟","التاريخ","المايا حضارة ازدهرت في مناطق من أمريكا الوسطى، وحققت تقدماً في الرياضيات والفلك والعمارة وأنظمة الكتابة."],
+["ما هي القارات؟","الجغرافيا","تقسم اليابسة عادة إلى سبع قارات: آسيا وأفريقيا وأوروبا وأمريكا الشمالية وأمريكا الجنوبية وأستراليا والقارة القطبية الجنوبية."],
+["أكبر دولة مساحة","الجغرافيا","روسيا هي أكبر دولة في العالم من حيث المساحة، وتمتد أراضيها عبر أجزاء من أوروبا وآسيا."],
+["أعلى جبل في العالم","الجغرافيا","جبل إيفرست هو أعلى قمة جبلية فوق مستوى سطح البحر، ويقع ضمن سلسلة جبال الهيمالايا على الحدود بين نيبال ومنطقة التبت."],
+["ما هو نهر النيل؟","الجغرافيا","نهر النيل من أشهر أنهار العالم، ويجري شمالاً عبر شمال شرق أفريقيا حتى يصب في البحر المتوسط."],
+["ما هي الصحراء الكبرى؟","الجغرافيا","الصحراء الكبرى أكبر صحراء حارة في العالم، وتمتد عبر مساحة واسعة من شمال أفريقيا وتشمل أجزاء من عدة دول."],
+["ما عاصمة الجزائر؟","الجغرافيا","الجزائر العاصمة هي عاصمة الجمهورية الجزائرية الديمقراطية الشعبية، وتقع على ساحل البحر المتوسط."],
+["ما عاصمة كندا؟","الجغرافيا","أوتاوا هي عاصمة كندا، وتقع في مقاطعة أونتاريو قرب الحدود مع مقاطعة كيبيك."],
+["ما هو المضيق؟","الجغرافيا","المضيق ممر مائي طبيعي ضيق يصل بين مسطحين مائيين ويفصل بين كتلتين من اليابسة."],
+["ما هو نظام التشغيل؟","التكنولوجيا","نظام التشغيل برنامج أساسي يدير موارد الحاسوب، مثل الذاكرة والملفات والأجهزة، ويوفر بيئة لتشغيل التطبيقات."],
+["ما الفرق بين الإنترنت والويب؟","التكنولوجيا","الإنترنت هو البنية العالمية التي تربط الشبكات والأجهزة، أما الويب فهو خدمة تعمل عبر الإنترنت وتتيح تصفح صفحات ومواقع مترابطة."],
+["ما هي لغة HTML؟","التكنولوجيا","HTML لغة ترميز تُستخدم لبناء هيكل صفحات الويب، مثل العناوين والفقرات والصور والروابط."],
+["ما هي لغة CSS؟","التكنولوجيا","CSS لغة تنسيق تتحكم في مظهر صفحات الويب، مثل الألوان والخطوط والمسافات وتوزيع العناصر."],
+["ما هي JavaScript؟","التكنولوجيا","JavaScript لغة برمجة تضيف التفاعل والوظائف الديناميكية إلى صفحات الويب، وتستخدم أيضاً في مجالات برمجية أخرى."],
+["ما هي الحوسبة السحابية؟","التكنولوجيا","الحوسبة السحابية تتيح استخدام موارد حاسوبية وخدمات عبر الإنترنت، مثل تخزين الملفات وتشغيل التطبيقات على خوادم بعيدة."],
+["ما هو الأمن السيبراني؟","التكنولوجيا","الأمن السيبراني مجموعة ممارسات وتقنيات تهدف إلى حماية الأجهزة والشبكات والبيانات من الاختراق والضرر."],
+["ما هو الروبوت؟","التكنولوجيا","الروبوت آلة قابلة للبرمجة تنفذ مهاماً بدرجات مختلفة من الاستقلالية، وقد تستخدم في الصناعة والطب والبحث والتعليم."],
+["ما هو المريخ؟","الفضاء","المريخ كوكب صخري يعرف بالكوكب الأحمر بسبب لون سطحه، وتدرسه بعثات فضائية لفهم تاريخه وإمكان وجود بيئات مناسبة للحياة."],
+["ما هو أكبر كواكب المجموعة الشمسية؟","الفضاء","المشتري هو أكبر كواكب المجموعة الشمسية، وهو عملاق غازي يتميز بعواصف ضخمة وأقمار كثيرة."],
+["ما هي الثقوب السوداء؟","الفضاء","الثقب الأسود منطقة في الفضاء تكون جاذبيتها شديدة جداً بحيث لا يستطيع الضوء الإفلات منها بعد تجاوز حد يسمى أفق الحدث."],
+["ما هو التلسكوب؟","الفضاء","التلسكوب أداة تجمع الضوء أو أنواعاً أخرى من الإشعاع لرصد الأجرام البعيدة ودراستها."],
+["ما هو الشفق القطبي؟","الفضاء","الشفق القطبي أضواء ملونة تظهر في السماء قرب المناطق القطبية، وتنشأ من تفاعل جسيمات قادمة من الشمس مع الغلاف الجوي للأرض."],
+["لماذا للقمر أطوار؟","الفضاء","تتغير هيئة الجزء المضيء من القمر الذي نراه من الأرض مع تغير موقعه بالنسبة إلى الأرض والشمس، فتظهر أطواره المختلفة."],
+["ما هو الحوت الأزرق؟","الحيوانات","الحوت الأزرق أكبر حيوان معروف عاش على الأرض، وهو حيوان ثديي بحري يتغذى أساساً على كائنات صغيرة تسمى الكريل."],
+["لماذا تهاجر الطيور؟","الحيوانات","تهاجر أنواع كثيرة من الطيور موسمياً بحثاً عن الغذاء أو أماكن مناسبة للتكاثر والظروف المناخية الملائمة."],
+["كيف تتنفس الدلافين؟","الحيوانات","الدلافين ثدييات بحرية تتنفس الهواء بواسطة فتحة تنفس أعلى الرأس، ولذلك تصعد إلى سطح الماء بانتظام."],
+["ما هو التمويه عند الحيوانات؟","الحيوانات","التمويه تكيف يساعد الحيوان على الاندماج مع البيئة المحيطة، وقد يستخدم للاختباء من المفترسات أو للاقتراب من الفرائس."],
+["ما الفرق بين الثدييات والزواحف؟","الحيوانات","الثدييات فقاريات تتميز بوجود الشعر أو الفرو وبإرضاع صغارها الحليب، أما الزواحف فغالباً لها جلد مغطى بالحراشف وتختلف طرق تكاثرها."],
+["ما هي كرة السلة؟","الرياضة","كرة السلة رياضة جماعية يتنافس فيها فريقان، ويحاول اللاعبون تسجيل النقاط بإدخال الكرة في سلة الفريق المنافس."],
+["ما هي رياضة ألعاب القوى؟","الرياضة","ألعاب القوى مجموعة مسابقات رياضية تشمل الجري والقفز والرمي والمشي الرياضي."],
+["ما معنى الروح الرياضية؟","الرياضة","الروح الرياضية تعني احترام المنافس والحكام والقواعد، وتقبل الفوز والخسارة بسلوك إيجابي."],
+["ما هي التغذية المتوازنة؟","الصحة والثقافة","التغذية المتوازنة توفر للجسم تنوعاً مناسباً من الأغذية والعناصر الغذائية، وتدعم النمو والطاقة والصحة العامة."],
+["ما أهمية النوم؟","الصحة والثقافة","النوم ضروري للراحة والتعلم والذاكرة وتنظيم وظائف الجسم، وتختلف الحاجة إليه حسب العمر."],
+["ما هو المتحف؟","الثقافة العامة","المتحف مؤسسة تجمع وتحفظ وتعرض مقتنيات ذات قيمة تاريخية أو علمية أو فنية، وتتيح للجمهور التعلم عنها."],
+["ما هي الموسيقى؟","الثقافة العامة","الموسيقى فن تنظيم الأصوات والإيقاعات، وتتنوع أشكالها وآلاتها وأساليبها بين الثقافات والمجتمعات."],
+["ما معنى اللغة؟","الثقافة العامة","اللغة نظام من الرموز والأصوات أو الإشارات يستخدمه البشر للتواصل والتعبير عن الأفكار والمشاعر ونقل المعرفة."],
+["ما هي الطاقة الشمسية؟","العلوم","الطاقة الشمسية طاقة مصدرها إشعاع الشمس، ويمكن تحويلها إلى كهرباء باستخدام الألواح الكهروضوئية أو إلى حرارة."],
+["ما هو المناخ؟","الجغرافيا","المناخ وصف متوسط أحوال الطقس في منطقة ما على مدى فترات زمنية طويلة، بخلاف الطقس الذي يصف الحالة اليومية أو القصيرة."]
+
+].map((a,i)=>({id:i,title:a[0],category:a[1],content:a[2]}));
+const facts=[
+["الأخطبوط","للأخطبوط ثلاثة قلوب، ويتميز بقدرات مذهلة على التمويه."],
+["كوكب الزهرة","يدور كوكب الزهرة حول محوره في اتجاه معاكس لاتجاه دوران معظم الكواكب."],
+["الماء","يمكن للماء أن يوجد في الطبيعة بحالات صلبة وسائلة وغازية."],
+["النحل","يساعد النحل في تلقيح كثير من النباتات والمحاصيل."],
+["المحيط الهادئ","المحيط الهادئ هو أكبر محيطات الأرض."],
+["الزرافة","للزرافة لسان طويل يساعدها على التقاط أوراق الأشجار."],
+["القمر","يستغرق القمر نحو 27.3 يوماً ليدور حول الأرض بالنسبة إلى النجوم البعيدة."],
+["القطب الجنوبي","القارة القطبية الجنوبية أبرد قارات الأرض، وتغطيها طبقات واسعة من الجليد."],
+["الدماغ","الدماغ جزء أساسي من الجهاز العصبي، ويسهم في التفكير والذاكرة والحركة وتنظيم وظائف الجسم."],
+["العسل","يمكن للعسل أن يبقى صالحاً لفترات طويلة إذا خُزّن بطريقة مناسبة وظل بعيداً عن الرطوبة والتلوث."]
+];
+const catsEl=document.getElementById("categories"), articlesEl=document.getElementById("articles");
+let activeCategory="الكل";
+function renderCategories(){
+ catsEl.innerHTML=categories.map(c=>`<button class="cat" data-cat="${c.name}"><span class="emoji">${c.icon}</span><strong>${c.name}</strong><small>${c.desc}</small></button>`).join("");
+ catsEl.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{activeCategory=b.dataset.cat;document.getElementById("articlesTitle").textContent="قسم "+activeCategory;renderArticles();document.getElementById("articlesTitle").scrollIntoView({behavior:"smooth",block:"start"});}));
+}
+function renderArticles(query=""){
+ const q=query.trim().toLowerCase();
+ const filtered=data.filter(a=>(activeCategory==="الكل"||a.category===activeCategory)&&(!q||(a.title+" "+a.category+" "+a.content).toLowerCase().includes(q)));
+ document.getElementById("resultCount").textContent=filtered.length+" مقال";
+ articlesEl.innerHTML=filtered.length?filtered.map(a=>`<article class="article"><span class="tag">${a.category}</span><h3>${a.title}</h3><p>${a.content.slice(0,105)}${a.content.length>105?"…":""}</p><button class="read" data-id="${a.id}">اقرأ المقال ←</button></article>`).join(""):'<div class="empty">لا توجد نتائج. جرّب كلمة بحث أخرى.</div>';
+ articlesEl.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>openArticle(Number(b.dataset.id))));
+}
+function openArticle(id){
+ const a=data.find(x=>x.id===id);if(!a)return;
+ document.getElementById("modalContent").innerHTML=`<span class="tag">${a.category}</span><h2>${a.title}</h2><div class="body">${a.content}</div>`;
+ document.getElementById("overlay").classList.add("show");
+}
+function search(){activeCategory="الكل";document.getElementById("articlesTitle").textContent="نتائج البحث";renderArticles(document.getElementById("searchInput").value);document.getElementById("articlesTitle").scrollIntoView({behavior:"smooth"});}
+document.getElementById("searchBtn").addEventListener("click",search);
+document.getElementById("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")search()});
+document.getElementById("closeBtn").addEventListener("click",()=>document.getElementById("overlay").classList.remove("show"));
+document.getElementById("overlay").addEventListener("click",e=>{if(e.target.id==="overlay")e.currentTarget.classList.remove("show")});
+document.getElementById("homeBtn").addEventListener("click",()=>{activeCategory="الكل";document.getElementById("searchInput").value="";document.getElementById("articlesTitle").textContent="أحدث المقالات المعرفية";renderArticles();window.scrollTo({top:0,behavior:"smooth"})});
+document.getElementById("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");document.getElementById("themeBtn").textContent=document.body.classList.contains("dark")?"☀️":"🌙"});
+function randomFact(){const f=facts[Math.floor(Math.random()*facts.length)];document.getElementById("factTitle").textContent=f[0];document.getElementById("factText").textContent=f[1]}
+document.getElementById("randomBtn").addEventListener("click",randomFact);
+renderCategories();renderArticles();randomFact();
+</script>
+</body>
+</html>
